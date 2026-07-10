@@ -1,0 +1,196 @@
+/* ============================================================
+   NÉON — taller de letreros de gas noble
+   Noche profunda + magenta / cian / ámbar. Monoton + Space Grotesk.
+   Efectos debut (todos resplandor CSS, GPU-friendly):
+     · ENCENDIDO: los tubos parpadean al prender (keyframes opacity)
+     · CERCANÍA: el neón brilla más cuando el cursor se acerca (--lit por JS)
+     · ZUMBIDO: un tubo al azar titila de vez en cuando (.flick)
+   Base SIEMPRE visible (si no corre el JS/anim, el texto se ve).
+   ============================================================ */
+
+:root{
+  --noche:#0a0812;
+  --noche-2:#100c1c;
+  --panel:#151027;
+  --magenta:#ff2d95;
+  --cian:#1fe0e6;
+  --ambar:#ffb43a;
+  --rojo:#ff433b;
+  --verde:#3dff8b;
+  --texto:#eae7f6;
+  --tenue:#9a93b8;
+  --mono:"Monoton", cursive;
+  --disp:"Space Grotesk", system-ui, sans-serif;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+html,body{background:var(--noche);color:var(--texto)}
+body{
+  font-family:var(--disp);font-weight:400;font-size:16.5px;line-height:1.7;
+  overflow-x:hidden;-webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(60% 45% at 12% 0%, rgba(255,45,149,.16), transparent 60%),
+    radial-gradient(55% 45% at 92% 8%, rgba(31,224,230,.14), transparent 62%),
+    radial-gradient(120% 90% at 50% 120%, rgba(255,180,58,.08), transparent 55%);
+  background-attachment:fixed;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--magenta);color:#fff}
+strong{font-weight:600;color:#fff}
+
+/* ---------- resplandor de neón ---------- */
+.neon{
+  color:#fff;
+  text-shadow:
+    0 0 2px #fff,
+    0 0 9px var(--c), 0 0 20px var(--c),
+    0 0 38px var(--c), 0 0 66px var(--c);
+  animation:encender 2.2s both;
+}
+@keyframes encender{
+  0%,7%{opacity:.16}
+  9%{opacity:.9} 12%{opacity:.22} 16%{opacity:1} 19%{opacity:.4}
+  22%{opacity:1} 27%{opacity:.65} 30%{opacity:1} 100%{opacity:1}
+}
+.hero-texto .neon{animation-delay:.15s}
+.letreros-titulo .neon{animation-delay:.05s}
+
+/* glow por cercanía del cursor: --lit lo pone el JS (0..1) */
+.glow{
+  --lit:0;color:#f3f1ff;
+  text-shadow:
+    0 0 calc(2px + 7px*var(--lit)) #fff,
+    0 0 6px var(--c),
+    0 0 calc(9px + 28px*var(--lit)) var(--c);
+  transition:text-shadow .3s ease, color .3s ease;
+}
+
+/* zumbido: un tubo titila */
+.flick{animation:flicker .55s steps(1,end) 1}
+@keyframes flicker{0%,100%{opacity:1}18%{opacity:.25}24%{opacity:1}52%{opacity:.15}58%{opacity:1}82%{opacity:.55}}
+
+@media(prefers-reduced-motion:reduce){
+  .neon,.flick{animation:none;opacity:1}
+  .glow{transition:none}
+}
+
+/* ---------- Barra ---------- */
+.barra{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:15px clamp(18px,4vw,52px);
+  background:linear-gradient(var(--noche), rgba(10,8,18,0));
+}
+.marca{font-family:var(--mono);font-size:1.5rem;letter-spacing:.06em}
+.pie-marca{font-family:var(--mono)}
+.nav{display:flex;gap:30px;font-size:.82rem;letter-spacing:.06em;font-weight:500}
+.cta{
+  font-size:.8rem;letter-spacing:.1em;font-weight:600;
+  border:1.5px solid color-mix(in srgb, var(--ambar) 60%, transparent);
+  padding:9px 22px;border-radius:3px;transition:background .3s,text-shadow .3s;
+}
+.cta:hover{background:color-mix(in srgb, var(--ambar) 18%, transparent)}
+@media(max-width:760px){.nav{display:none}}
+
+/* ---------- tipografía secciones ---------- */
+.kicker{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;margin-bottom:22px;font-weight:600}
+.kicker.centrado{text-align:center}
+h1,h2{font-family:var(--disp);font-weight:700;line-height:1.02;letter-spacing:-.01em}
+
+/* ---------- Hero ---------- */
+#hero{
+  min-height:100vh;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;
+  gap:clamp(20px,4vw,60px);padding:16vh clamp(20px,5vw,84px) 8vh;
+}
+#hero h1{font-size:clamp(3.2rem,8vw,7rem);color:#f6f4ff}
+.bajada{margin-top:26px;max-width:44ch;color:var(--tenue);font-size:clamp(1rem,1.3vw,1.12rem)}
+.hint{margin-top:34px;font-size:.82rem;letter-spacing:.04em}
+.hero-obra{position:relative;justify-self:center;max-width:600px}
+.hero-obra img{
+  width:100%;border-radius:6px;
+  box-shadow:0 30px 80px -30px rgba(255,45,149,.35), 0 20px 60px -30px rgba(31,224,230,.3);
+}
+.hero-obra::after{ /* borde de luz */
+  content:"";position:absolute;inset:0;border-radius:6px;pointer-events:none;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.08), inset 0 0 60px rgba(31,224,230,.06);
+}
+
+/* ---------- Oficio ---------- */
+#oficio{
+  display:flex;justify-content:center;padding:14vh clamp(20px,5vw,84px);
+  border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06);
+}
+.oficio-int{max-width:660px}
+#oficio h2{font-size:clamp(2.2rem,5vw,3.8rem);margin-bottom:30px}
+.oficio-int p{margin-top:20px;color:var(--tenue);font-size:1.06rem}
+
+/* ---------- Letreros ---------- */
+#letreros{padding:16vh clamp(20px,5vw,84px) 12vh}
+.letreros-titulo{text-align:center;font-size:clamp(2rem,4.6vw,3.4rem);margin-bottom:60px}
+.galeria{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.6vw,36px);max-width:1220px;margin:0 auto}
+.letrero-img{
+  position:relative;overflow:hidden;border-radius:6px;background:#0c0a14;
+  box-shadow:0 24px 50px -26px rgba(0,0,0,.8);
+  outline:1px solid rgba(255,255,255,.06);
+}
+.letrero-img img{width:100%;aspect-ratio:1;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.6,.2,1),filter .5s}
+.letrero:hover .letrero-img img,.letrero:focus .letrero-img img{transform:scale(1.05);filter:brightness(1.14) saturate(1.12)}
+.letrero figcaption{padding:18px 4px 0}
+.letrero h3{font-family:var(--disp);font-weight:700;font-size:1.4rem;letter-spacing:-.01em}
+.letrero figcaption>p{font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--tenue);margin-top:7px}
+.letrero-nota{display:block;margin-top:12px;color:var(--tenue);font-size:.95rem;
+  max-height:0;opacity:0;overflow:hidden;transition:max-height .5s ease,opacity .5s ease}
+.letrero:hover .letrero-nota,.letrero:focus .letrero-nota{max-height:90px;opacity:1}
+
+/* ---------- Resplandor: los gases ---------- */
+#resplandor{display:flex;justify-content:center;padding:8vh clamp(20px,5vw,84px) 16vh}
+.resplandor-int{max-width:720px;width:100%}
+#resplandor h2{font-size:clamp(2.2rem,5vw,3.8rem);margin-bottom:44px}
+.gases{list-style:none}
+.gases li{
+  display:grid;grid-template-columns:40px 1fr;gap:22px;align-items:start;
+  padding:26px 4px;border-top:1px solid rgba(255,255,255,.07);color:var(--tenue);
+}
+.gases li:last-child{border-bottom:1px solid rgba(255,255,255,.07)}
+.punto{
+  width:16px;height:16px;margin-top:9px;border-radius:50%;
+  background:var(--c);
+  box-shadow:0 0 8px var(--c),0 0 18px var(--c),0 0 30px color-mix(in srgb,var(--c) 60%,transparent);
+}
+
+/* ---------- Encargo ---------- */
+#encargo{padding:6vh clamp(20px,5vw,84px) 18vh;display:flex;justify-content:center}
+.encargo-card{
+  text-align:center;max-width:640px;padding:60px clamp(26px,5vw,72px);border-radius:12px;
+  background:linear-gradient(160deg, var(--panel), var(--noche-2));
+  outline:1px solid rgba(255,255,255,.07);
+  box-shadow:0 40px 90px -50px rgba(255,45,149,.3), inset 0 0 80px rgba(31,224,230,.04);
+}
+.encargo-card h2{font-size:clamp(2.2rem,5vw,3.6rem);margin-bottom:22px}
+.encargo-nota{color:var(--tenue);max-width:46ch;margin:0 auto 32px}
+.boton{
+  display:inline-block;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;
+  border:1.6px solid var(--magenta);color:#fff;padding:15px 38px;border-radius:4px;
+  box-shadow:0 0 18px color-mix(in srgb,var(--magenta) 40%,transparent), inset 0 0 18px color-mix(in srgb,var(--magenta) 16%,transparent);
+  transition:transform .3s, box-shadow .3s, background .3s;
+}
+.boton:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--magenta) 18%,transparent);
+  box-shadow:0 0 40px color-mix(in srgb,var(--magenta) 60%,transparent)}
+.dir{margin-top:26px;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--tenue)}
+
+/* ---------- Pie ---------- */
+.pie{padding:9vh clamp(20px,6vw,90px) 7vh;border-top:1px solid rgba(255,255,255,.06);text-align:center}
+.pie-marca{font-size:clamp(2.4rem,7vw,4.4rem);letter-spacing:.05em;margin-bottom:16px}
+.pie-nota{color:var(--tenue);font-size:.9rem;line-height:1.9}
+
+/* ---------- Móvil ---------- */
+@media(max-width:860px){
+  #hero{grid-template-columns:1fr;text-align:center;padding-top:16vh;gap:38px}
+  .hero-texto{order:2}
+  .hero-obra{order:1;max-width:460px}
+  .bajada,.hint{margin-left:auto;margin-right:auto}
+  .galeria{grid-template-columns:1fr;max-width:440px}
+}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 — NÉON</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='82' font-size='80'>💡</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Monoton&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{--noche:#0a0812;--magenta:#ff2d95;--cian:#1fe0e6;--ambar:#ffb43a;--tenue:#9a93b8}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    background:var(--noche);color:#eae7f6;
+    font-family:"Space Grotesk",system-ui,sans-serif;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:24px;overflow:hidden;
+    background-image:
+      radial-gradient(55% 45% at 20% 10%, rgba(255,45,149,.16), transparent 60%),
+      radial-gradient(55% 45% at 85% 90%, rgba(31,224,230,.14), transparent 62%);
+  }
+  .cifra{font-family:"Monoton",cursive;font-size:clamp(5rem,22vw,13rem);line-height:1;letter-spacing:.06em;color:#fff}
+  .cifra span{display:inline-block}
+  .c1{text-shadow:0 0 3px #fff,0 0 14px var(--magenta),0 0 34px var(--magenta),0 0 60px var(--magenta)}
+  .c3{text-shadow:0 0 3px #fff,0 0 14px var(--cian),0 0 34px var(--cian),0 0 60px var(--cian)}
+  /* el 0 del medio es el tubo fundido: titila y casi no prende */
+  .c2{color:#3a3550;text-shadow:0 0 6px rgba(31,224,230,.25);animation:muere 3.4s infinite steps(1,end)}
+  @keyframes muere{
+    0%,100%{color:#3a3550;text-shadow:0 0 6px rgba(31,224,230,.2)}
+    3%{color:#fff;text-shadow:0 0 14px var(--cian),0 0 34px var(--cian)}
+    5%,9%{color:#3a3550;text-shadow:none}
+    11%{color:#cfeaea;text-shadow:0 0 20px var(--cian)}
+    12%{color:#3a3550;text-shadow:none}
+  }
+  .lead{font-size:clamp(1.1rem,3.4vw,1.5rem);margin-top:18px;color:#fff;
+    text-shadow:0 0 4px #fff,0 0 12px var(--ambar),0 0 26px var(--ambar)}
+  .sub{color:var(--tenue);font-size:.92rem;margin-top:12px;max-width:36ch}
+  a.volver{
+    margin-top:36px;display:inline-block;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;
+    border:1.6px solid var(--magenta);color:#fff;padding:13px 32px;border-radius:4px;text-decoration:none;
+    box-shadow:0 0 18px color-mix(in srgb,var(--magenta) 40%,transparent);
+    transition:transform .3s,box-shadow .3s,background .3s;
+  }
+  a.volver:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--magenta) 18%,transparent);
+    box-shadow:0 0 40px color-mix(in srgb,var(--magenta) 60%,transparent)}
+</style>
+</head>
+<body>
+  <div class="cifra" aria-label="404"><span class="c1">4</span><span class="c2">0</span><span class="c3">4</span></div>
+  <p class="lead">A este tubo se le acabó el gas.</p>
+  <p class="sub">La página que buscabas no enciende. Vuelve al taller antes de que apague el último.</p>
+  <a class="volver" href="/">Volver al taller</a>
+</body>
+</html>
