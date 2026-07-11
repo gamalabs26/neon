@@ -12,8 +12,9 @@
 
   /* ---------- glow por cercanía del cursor ---------- */
   if (matchMedia("(pointer:fine)").matches && !reduce && glows.length) {
+    document.documentElement.classList.add("lux"); // tubos apagados hasta que el cursor se acerque
     let mx = -1e5, my = -1e5, pend = false;
-    const R = 300; // radio de influencia en px
+    const R = 340; // radio de influencia en px
     const actualizar = () => {
       pend = false;
       for (const el of glows) {

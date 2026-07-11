@@ -67,6 +67,17 @@ strong{font-weight:600;color:#fff}
     0 0 calc(9px + 28px*var(--lit)) var(--c);
   transition:text-shadow .3s ease, color .3s ease;
 }
+/* con JS activo (html.lux) el tubo arranca APAGADO — vidrio muerto — y se
+   enciende de verdad conforme el cursor se acerca */
+.lux .glow{
+  color:color-mix(in srgb, #fff calc(28% + 72%*var(--lit)), #3a3352);
+  text-shadow:
+    0 0 calc(1px + 9px*var(--lit)) rgba(255,255,255,calc(.9*var(--lit))),
+    0 0 calc(3px + 15px*var(--lit)) color-mix(in srgb, var(--c) calc(25% + 75%*var(--lit)), transparent),
+    0 0 calc(34px*var(--lit)) var(--c),
+    0 0 calc(72px*var(--lit)) var(--c);
+  transition:none; /* el rAF ya interpola; la transición solo arrastraría el encendido */
+}
 
 /* zumbido: un tubo titila */
 .flick{animation:flicker .55s steps(1,end) 1}
